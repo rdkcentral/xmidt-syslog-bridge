@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
+	bridge "github.com/rdkcentral/xmidt-syslog-bridge"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	bridge "github.com/xmidt-org/xmidt-syslog-bridge"
 )
 
 const minimalConfig = `---

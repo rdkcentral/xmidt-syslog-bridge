@@ -1,4 +1,4 @@
-module github.com/xmidt-org/xmidt-syslog-bridge
+module github.com/rdkcentral/xmidt-syslog-bridge
 
 go 1.27.1
 
