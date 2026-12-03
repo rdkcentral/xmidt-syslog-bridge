@@ -10,7 +10,7 @@ import (
 	"os"
 	"strings"
 
-	bridge "github.com/xmidt-org/xmidt-syslog-bridge"
+	bridge "github.com/rdkcentral/xmidt-syslog-bridge"
 )
 
 // Logging configures this service's own logs.  They go to stdout by default

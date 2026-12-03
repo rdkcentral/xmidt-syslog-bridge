@@ -4,11 +4,15 @@ Delivers syslog messages from RDK CPE devices to local rsyslog or an S3 bucket,
 consuming WRP events from Kafka. The message bytes are carried, never parsed,
 escaped, or altered.
 
-[![Build Status](https://github.com/xmidt-org/xmidt-syslog-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/xmidt-org/xmidt-syslog-bridge/actions/workflows/ci.yml)
-[![codecov.io](http://codecov.io/github/xmidt-org/xmidt-syslog-bridge/coverage.svg?branch=main)](http://codecov.io/github/xmidt-org/xmidt-syslog-bridge?branch=main)
-[![Go Report Card](https://goreportcard.com/badge/github.com/xmidt-org/xmidt-syslog-bridge)](https://goreportcard.com/report/github.com/xmidt-org/xmidt-syslog-bridge)
-[![Apache V2 License](http://img.shields.io/badge/license-Apache%20V2-blue.svg)](https://github.com/xmidt-org/xmidt-syslog-bridge/blob/main/LICENSE)
-[![GitHub Release](https://img.shields.io/github/release/xmidt-org/xmidt-syslog-bridge.svg)](https://github.com/xmidt-org/xmidt-syslog-bridge/releases)
+[![Build Status](https://github.com/rdkcentral/xmidt-syslog-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/rdkcentral/xmidt-syslog-bridge/actions/workflows/ci.yml)
+[![Go Report Card](https://goreportcard.com/badge/github.com/rdkcentral/xmidt-syslog-bridge)](https://goreportcard.com/report/github.com/rdkcentral/xmidt-syslog-bridge)
+[![Apache V2 License](http://img.shields.io/badge/license-Apache%20V2-blue.svg)](https://github.com/rdkcentral/xmidt-syslog-bridge/blob/main/LICENSE)
+[![GitHub Release](https://img.shields.io/github/release/rdkcentral/xmidt-syslog-bridge.svg)](https://github.com/rdkcentral/xmidt-syslog-bridge/releases)
+
+> [!NOTE]
+> This repository moved from [xmidt-org/xmidt-syslog-bridge](https://github.com/xmidt-org/xmidt-syslog-bridge).
+> The Go module path is now `github.com/rdkcentral/xmidt-syslog-bridge`. To migrate, change
+> imports of `github.com/xmidt-org/xmidt-syslog-bridge` to `github.com/rdkcentral/xmidt-syslog-bridge`.
 
 ## Summary
 
@@ -99,7 +103,7 @@ docker run \
   -v ./my-config.yml:/etc/xmidt-syslog-bridge/xmidt-syslog-bridge.yml:ro \
   -v /dev/log:/dev/log \
   -p 10080:10080 -p 9361:9361 \
-  ghcr.io/xmidt-org/xmidt-syslog-bridge:latest
+  ghcr.io/rdkcentral/xmidt-syslog-bridge:latest
 ```
 
 The image ships no configuration, so an unconfigured container exits

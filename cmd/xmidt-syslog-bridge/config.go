@@ -18,7 +18,7 @@ import (
 	_ "github.com/goschtalt/yaml-decoder"
 	_ "github.com/goschtalt/yaml-encoder"
 
-	bridge "github.com/xmidt-org/xmidt-syslog-bridge"
+	bridge "github.com/rdkcentral/xmidt-syslog-bridge"
 )
 
 // Config is this program's configuration file format.  It is the bridge's

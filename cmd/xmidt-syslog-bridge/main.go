@@ -15,7 +15,7 @@ import (
 	"github.com/alecthomas/kong"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/collectors"
-	bridge "github.com/xmidt-org/xmidt-syslog-bridge"
+	bridge "github.com/rdkcentral/xmidt-syslog-bridge"
 )
 
 const applicationName = "xmidt-syslog-bridge"
