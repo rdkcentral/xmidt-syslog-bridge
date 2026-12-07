@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"net"
+	"runtime"
 	"testing"
 	"time"
 
@@ -45,6 +46,11 @@ func TestDockerSkipReasonNamesTheCause(t *testing.T) {
 // record each datagram whole and in order -- including the two payloads that
 // break a sink written for text.
 func TestSyslogSinkRecordsEachDatagramInOrder(t *testing.T) {
+	if runtime.GOOS == "darwin" {
+		// macOS caps unix datagrams at 2 KB (sysctl net.local.dgram.maxdgram);
+		// this test sends an 8 KB one.
+		t.Skip("macOS limits unix datagrams to 2 KB; this test sends 8 KB")
+	}
 	path, received := newSyslogSink(t)
 
 	sent := [][]byte{
