@@ -2,12 +2,11 @@
 ## SPDX-License-Identifier: Apache-2.0
 
 # goreleaser builds the binary and this image from a context that already
-# contains it, so there is no build stage here.  ARCH and PLATFORM are passed
-# by the shared-go release workflow; buildx uses them to select the base image.
-ARG PLATFORM=linux/amd64
-ARG ARCH=amd64
-
-FROM --platform=${PLATFORM} alpine:3.22
+# contains it, so there is no build stage here.  The shared-go release workflow
+# runs the build with --platform=linux/<arch>, which selects the base image.
+# (Don't use its PLATFORM build arg in FROM: for arm64 it is "linux/arm64v8",
+# which is not a valid platform and fails the image pull.)
+FROM alpine:3.22
 
 # ca-certificates is the only runtime dependency: the service speaks TLS to
 # Kafka and to S3, and without the trust store both fail at connect time.
