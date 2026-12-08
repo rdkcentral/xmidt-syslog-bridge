@@ -29,6 +29,7 @@ jobs:
     uses: rdkcentral/shared-go/.github/workflows/ci.yml@50dfedc09d754fd63afa8a1962ac84205e8a9715 # v5.0.0
     with:
       release-type:          program
+      release-main-package:  ./cmd/xmidt-syslog-bridge
       release-arch-arm64:    true
       release-docker:        true
       release-docker-latest: true
